@@ -171,10 +171,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   aspect-ratio: 1; padding: 0; border: 1.5px solid var(--line); border-radius: 8px; font-size: 0.95rem; font-weight: 600;
   color: var(--ink); background: var(--white); position: relative; overflow: hidden; min-height: 0;
 }
-/* Rock: how full the day is, as a small ridge at the bottom */
-.day[style]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--fill) * 34%); background: var(--pine-2); opacity: 0.85; }
-.day-busy, .day-very-busy { border-color: #9fb093; }
-.day-very-busy::before { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--rope); }
+/* Rock: how full the day is. The day fills up from the bottom like a glass (full = whole box). */
+.day[style]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--fill) * 100%); background: var(--pine-2); opacity: 0.3; }
+.day-busy { border-color: var(--pine-2); }
+.day-very-busy { border-color: var(--rope); }
+.day-very-busy[style]::after { background: var(--rope); opacity: 0.4; }   /* very busy = orange */
 .day-full, .day-taken, .day-closed {
   background: repeating-linear-gradient(135deg, #ece7db 0 5px, var(--stone) 5px 8px); color: var(--ink-2); text-decoration: line-through; border-color: var(--stone);
 }
@@ -191,9 +192,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .legend { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 7px; font-size: 0.85rem; color: var(--ink-2); }
 .legend li { display: flex; align-items: center; gap: 10px; }
 .swatch { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; aspect-ratio: auto; position: relative; overflow: hidden; border: 1.5px solid var(--line); background: var(--white); }
-.swatch.day-busy::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: var(--pine-2); }
-.swatch.day-very-busy::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 80%; background: var(--pine-2); }
-.swatch.day-very-busy::before { top: 2px; right: 2px; width: 4px; height: 4px; z-index: 1; }
+.swatch.day-busy::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 65%; background: var(--pine-2); opacity: 0.3; }
+.swatch.day-very-busy::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90%; background: var(--rope); opacity: 0.4; }
 .swatch.day-too-soon { border-color: transparent; background: transparent; }
 .swatch.day-full, .swatch.day-taken, .swatch.day-closed { background: repeating-linear-gradient(135deg, #ece7db 0 3px, var(--stone) 3px 5px); }
 

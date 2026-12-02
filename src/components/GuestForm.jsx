@@ -108,7 +108,7 @@ export default function GuestForm({ activity, form, setForm, errors }) {
       <label>
         How did you find Goat Cliff? <span className="hint">(optional)</span>
         <select value={form.foundUs} onChange={setText('foundUs')}>
-          <option value="">Choose…</option>
+          <option value="" disabled>Choose…</option>
           {Object.entries(FOUND_US).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
         </select>
       </label>

@@ -47,7 +47,7 @@ const LEGENDS = {
   ],
   rock: [
     ['open', 'Open: everyone can go at once'],
-    ['busy', 'Busy: some waiting for gear (bar shows how full)'],
+    ['busy', 'Busy: some waiting for gear (the box fills up as the day gets fuller)'],
     ['very-busy', 'Very busy: long waits, arrive early'],
     ['full', 'Full or closed'],
     ['too-soon', 'Too soon (book 2+ days ahead)'],
@@ -123,7 +123,7 @@ export default function Calendar({ activity, selected, onSelect, range = [], min
               if (outside) classes.push('day-outside')
               if (date === selected) classes.push('day-selected')
               else if (range.includes(date)) classes.push('day-range')
-              // Rock: a small gauge at the bottom of the day shows how full it is (like the admin's profile)
+              // Rock: the day fills up from the bottom to show how full it is
               const cap = availability.caps[date] ?? activity.daily_capacity ?? 80
               const fill = !isCamping(activity) && cap ? Math.min(1, (availability.counts[date] ?? 0) / cap) : 0
               return (
