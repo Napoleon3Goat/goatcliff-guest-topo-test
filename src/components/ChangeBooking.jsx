@@ -22,6 +22,7 @@ export default function ChangeBooking({ booking, email, onChanged }) {
   const [reason, setReason] = useState('')
   const [refundMethod, setRefundMethod] = useState('gcash') // where to send the refund
   const [refundAccount, setRefundAccount] = useState('')
+  const [refundName, setRefundName] = useState('') // name on that GCash / Maya account (staff double-check it before sending)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -87,10 +88,13 @@ export default function ChangeBooking({ booking, email, onChanged }) {
     if (mayGetRefund && !/^09\d{9}$/.test(refundAccount.replace(/[^0-9]/g, ''))) {
       return setError('Enter the 11-digit GCash or Maya number for your refund (09…).')
     }
+    if (mayGetRefund && refundName.trim().length < 2) {
+      return setError('Enter the name on your GCash or Maya account.')
+    }
     setBusy(true); setError('')
     try {
       const refund = await cancelBooking(booking.reference_number, email, mobile, reason,
-        mayGetRefund ? refundMethod : null, mayGetRefund ? refundAccount : null)
+        mayGetRefund ? refundMethod : null, mayGetRefund ? refundAccount : null, mayGetRefund ? refundName : null)
       onChanged(refund > 0
         ? `Your booking is cancelled. Goat Cliff will contact you to arrange your refund of ${peso(refund)}. Refunds usually take 2–5 business days.`
         : 'Your booking is cancelled.')
@@ -173,6 +177,10 @@ export default function ChangeBooking({ booking, email, onChanged }) {
               <label>
                 Your {refundMethod === 'gcash' ? 'GCash' : 'Maya'} number
                 <input value={refundAccount} onChange={(e) => setRefundAccount(e.target.value)} inputMode="tel" placeholder="09XX XXX XXXX" />
+              </label>
+              <label>
+                Name on the {refundMethod === 'gcash' ? 'GCash' : 'Maya'} account
+                <input value={refundName} onChange={(e) => setRefundName(e.target.value)} maxLength={100} autoComplete="name" placeholder="e.g. Juan Dela Cruz" />
               </label>
             </fieldset>
           )}
